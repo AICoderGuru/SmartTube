@@ -64,7 +64,24 @@ jobs:
               echo "| $abi ($dir) | $r |" >> $GITHUB_STEP_SUMMARY
             done
           done
-          if [ "$MISMATCH" = "1" ]; then echo "::warning::Bundled libj2v8.so differs from the official J2V8 ${VER} release"; fi
+          if [ "$MISMATCH" = "1" ]; then echo "::notice::Bundled libj2v8.so differs from the official J2V8 ${VER} release (maintainer's own build)"; fi
+
+      # Phone build: swap in the official J2V8 libraries, but only if they expose exactly the same
+      # JNI functions as the bundled ones (so the app's Java glue still matches).
+      - name: Use official J2V8 native libraries
+        run: |
+          set -e
+          exports() { readelf --dyn-syms -W "$1" | grep -o 'Java_com_eclipsesource[^ ]*' | sort -u; }
+          for abi in arm64-v8a armeabi-v7a; do
+            off=/tmp/j2v8/jni/$abi/libj2v8.so
+            ours=SharedModules/j2v8/src/main/jniLibs/$abi/libj2v8.so
+            if [ -f "$off" ] && [ "$(exports "$ours")" = "$(exports "$off")" ]; then
+              for dir in SharedModules MediaServiceCore/SharedModules; do cp "$off" "$dir/j2v8/src/main/jniLibs/$abi/libj2v8.so"; done
+              echo "::notice::$abi: using the official J2V8 library from Maven Central"
+            else
+              echo "::warning::$abi: official J2V8 library has different JNI exports, keeping the bundled one"
+            fi
+          done
 
       - name: Build phone APK
         run: |
