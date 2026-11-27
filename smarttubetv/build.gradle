@@ -167,6 +167,16 @@ android {
             applicationId "org.smarttube.stable"
             targetSdkVersion project.properties.compileSdkVersion
         }
+        // MOD: phone build (landscape lock + single-tap). Installs alongside the TV builds.
+        stphone {
+            applicationId "org.smarttube.phone"
+            versionNameSuffix "-phone"
+            targetSdkVersion project.properties.compileSdkVersion
+            // The libraries only define stbeta/ststable/stfdroid
+            matchingFallbacks = ['stbeta']
+            // Phones are ARM. No keystore? Sign with the debug key so the APK installs.
+            signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
         stfdroid {
             applicationId "app.smarttube.fdroid"
             minSdkVersion 21

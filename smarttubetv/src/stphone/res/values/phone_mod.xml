@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone build: lock to landscape (common/utils/PhoneMode) -->
+    <bool name="phone_mode_enabled">true</bool>
+    <!-- Phone build: open items with one tap (leanback/widget/SingleTapHelper) -->
+    <bool name="lb_single_tap_enabled">true</bool>
+</resources>

@@ -388,6 +388,9 @@ public class ItemBridgeAdapter extends RecyclerView.Adapter implements FacetProv
         if (mAdapterListener != null) {
             mAdapterListener.onBind(viewHolder);
         }
+
+        // MOD (phone build): open items with a single tap
+        SingleTapHelper.apply(viewHolder.mHolder.view);
     }
 
     @Override
@@ -403,6 +406,9 @@ public class ItemBridgeAdapter extends RecyclerView.Adapter implements FacetProv
         if (mAdapterListener != null) {
             mAdapterListener.onBind(viewHolder, payloads);
         }
+
+        // MOD (phone build): open items with a single tap
+        SingleTapHelper.apply(viewHolder.mHolder.view);
     }
 
     @Override

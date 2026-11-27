@@ -28,6 +28,7 @@ import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
+import com.liskovsoft.smartyoutubetv2.common.utils.PhoneMode;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 import com.r0adkll.slidr.Slidr;
 import com.r0adkll.slidr.model.SlidrConfig;
@@ -93,6 +94,14 @@ public class MotherActivity extends FragmentActivity {
 
         if (mIsOculusQuestFixEnabled && VERSION.SDK_INT != 26) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+        } else if (PhoneMode.isEnabled(this) && VERSION.SDK_INT != 26) {
+            // MOD (phone build): the TV layout only fits in landscape. Allow both landscape sides.
+            try {
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+            } catch (IllegalStateException e) {
+                // Only fullscreen opaque activities can request orientation (some translucent dialogs)
+                e.printStackTrace();
+            }
         }
 
         mScreensaverManager = new ScreensaverManager(this); // moved below the theme to fix side effects
