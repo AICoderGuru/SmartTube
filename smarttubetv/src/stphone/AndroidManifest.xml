@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone build: security hardening and TV-only components switched off. Merged over src/main. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Not needed on a phone build: app self-updates / TV bridge installs and uninstalls, Android TV program guide -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA" tools:node="remove" />
+    <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA" tools:node="remove" />
+
+    <!-- allowBackup=false: keep the YouTube sign-in tokens out of adb/cloud device backups.
+         SmartTube's own Backup & Restore in Settings still works. -->
+    <application
+        android:allowBackup="false"
+        tools:replace="android:allowBackup">
+
+        <!-- Android TV home-screen channels: no use on a phone, but they wake the app on every boot -->
+        <service
+            android:name="com.liskovsoft.leanbackassistant.channels.UpdateChannelsJobService"
+            android:enabled="false"
+            tools:replace="android:enabled" />
+        <receiver
+            android:name="com.liskovsoft.leanbackassistant.channels.UpdateChannelsReceiver"
+            android:enabled="false"
+            tools:replace="android:enabled" />
+
+        <!-- "Control this TV from your phone" background listener: started on boot, not needed when this IS the phone -->
+        <receiver
+            android:name="com.liskovsoft.smartyoutubetv2.common.misc.RemoteControlReceiver"
+            android:enabled="false"
+            tools:replace="android:enabled" />
+    </application>
+</manifest>

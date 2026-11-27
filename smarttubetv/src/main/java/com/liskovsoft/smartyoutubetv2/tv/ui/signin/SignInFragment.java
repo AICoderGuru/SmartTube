@@ -18,6 +18,7 @@ import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.SignInPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.SignInView;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
+import com.liskovsoft.smartyoutubetv2.common.utils.PhoneMode;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
 
@@ -70,7 +71,11 @@ public class SignInFragment extends GuidedStepSupportFragment implements SignInV
 
         mFullSignInUrl = fullSignInUrl != null ? fullSignInUrl : signInUrl;
 
-        Glide.with(getContext())
+        // MOD (phone build): don't send the sign-in link to a third-party QR service.
+        // Scanning a QR on the same phone is pointless anyway: use "Open in browser".
+        if (PhoneMode.isEnabled(getContext())) {
+            getGuidanceStylist().getIconView().setImageResource(R.drawable.activate_account_qrcode);
+        } else Glide.with(getContext())
                 .load(Utils.toQrCodeLink(mFullSignInUrl))
                 .placeholder(R.drawable.activate_account_qrcode)
                 .apply(ViewUtil.glideOptions())

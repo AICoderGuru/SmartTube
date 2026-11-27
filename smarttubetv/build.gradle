@@ -171,6 +171,8 @@ android {
         stphone {
             applicationId "org.smarttube.phone"
             versionNameSuffix "-phone"
+            // Android 7.1+: older versions turn off HTTPS certificate checks in OkHttpCommons (sharedutils)
+            minSdkVersion 25
             targetSdkVersion project.properties.compileSdkVersion
             // The libraries only define stbeta/ststable/stfdroid
             matchingFallbacks = ['stbeta']
